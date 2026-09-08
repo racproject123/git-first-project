@@ -1,0 +1,232 @@
+/* ================= HERO ================= */
+.hero {
+  position: relative;
+  background: radial-gradient(120% 100% at 50% 0%, #171f38 0%, var(--ink) 55%);
+  overflow: hidden;
+  padding: 80px 0 100px;
+}
+.starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-glow {
+  position: absolute;
+  bottom: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 400px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(232, 163, 61, 0.18), transparent 70%);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 560px;
+}
+.hero-copy { color: var(--mist); max-width: 46ch; }
+.hero-title {
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  color: var(--paper);
+  margin-top: 14px;
+}
+.hero-sub {
+  margin-top: 22px;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--mist);
+  max-width: 42ch;
+}
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+.hero-bottle { display: flex; justify-content: center; }
+.hero-photo-frame {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  border: 1px solid var(--line-night);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+}
+.hero-photo, .img-fallback.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: left; }
+  .hero-bottle { order: -1; max-width: 220px; margin: 0 auto 12px; }
+}
+
+/* ================= PROBLEM ================= */
+.problem { padding: 110px 0; background: var(--paper); }
+.problem-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+.problem-copy h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: var(--coal);
+}
+.problem-copy p {
+  margin-top: 18px;
+  color: var(--coal-dim);
+  line-height: 1.7;
+  font-size: 1.02rem;
+}
+.problem-stats {
+  display: grid;
+  gap: 20px;
+}
+.stat-card {
+  border-left: 2px solid var(--dawn);
+  padding: 4px 0 4px 22px;
+}
+.stat-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--coal);
+}
+.stat-label {
+  display: block;
+  color: var(--coal-dim);
+  font-size: 0.92rem;
+  margin-top: 4px;
+  max-width: 34ch;
+}
+@media (max-width: 780px) {
+  .problem-inner { grid-template-columns: 1fr; }
+}
+
+/* ================= SECTION HEAD ================= */
+.section-head {
+  max-width: 52ch;
+  margin-bottom: 48px;
+}
+.section-head h2 {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--paper);
+}
+.section-head p { margin-top: 12px; color: var(--mist-dim); }
+.section-head-light h2 { color: var(--coal); }
+.section-head-light p { color: var(--coal-dim); }
+
+/* ================= RITUAL ================= */
+.ritual { background: var(--ink); padding: 110px 0; }
+.ritual-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.ritual-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 24px;
+  align-items: start;
+  border-top: 1px solid var(--line-night);
+  padding-top: 28px;
+}
+.ritual-index {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--dawn);
+}
+.ritual-time { color: var(--paper); font-size: 1.15rem; }
+.ritual-text { color: var(--mist-dim); margin-top: 8px; max-width: 60ch; line-height: 1.65; }
+
+/* ================= INGREDIENTS ================= */
+.ingredients { background: var(--paper); padding: 110px 0; }
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.ingredient-card {
+  background: var(--paper-2);
+  border-radius: var(--radius-m);
+  padding: 26px 22px;
+}
+.ingredient-card h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--coal);
+}
+.ingredient-card p {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  color: var(--coal-dim);
+  line-height: 1.55;
+}
+@media (max-width: 900px) {
+  .ingredient-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 540px) {
+  .ingredient-grid { grid-template-columns: 1fr; }
+}
+
+/* ================= TESTIMONIALS ================= */
+.testimonials { background: var(--ink); padding: 110px 0; }
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.testimonial-card {
+  margin: 0;
+  background: var(--ink-2);
+  border: 1px solid var(--line-night);
+  border-radius: var(--radius-m);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+}
+.testimonial-card blockquote {
+  margin: 0;
+  color: var(--mist);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.testimonial-card figcaption {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.testimonial-name { color: var(--paper); font-size: 0.92rem; }
+.testimonial-role { color: var(--mist-dim); font-size: 0.82rem; margin-top: 2px; }
+@media (max-width: 900px) {
+  .testimonial-grid { grid-template-columns: 1fr; }
+}
+
+/* ================= CTA ================= */
+.cta-section {
+  background: linear-gradient(180deg, var(--ink) 0%, #10131f 100%);
+  padding: 110px 0 130px;
+  text-align: center;
+}
+.cta-inner h2 {
+  color: var(--paper);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  max-width: 22ch;
+  margin: 0 auto;
+}
+.cta-sub { color: var(--mist-dim); margin-top: 16px; }
+.cta-actions {
+  margin-top: 32px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}

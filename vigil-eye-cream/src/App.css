@@ -1,0 +1,123 @@
+/* ---------- Navbar ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(15, 20, 32, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-night);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--paper);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 0.95rem;
+}
+.nav-links a, .nav-linklike {
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+.nav-links a.active {
+  color: var(--dawn);
+}
+.nav-links a:hover, .nav-linklike:hover {
+  color: var(--paper);
+}
+.nav-cta {
+  padding: 10px 20px;
+}
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--mist);
+  border-radius: 2px;
+}
+
+@media (max-width: 780px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--ink);
+    border-bottom: 1px solid var(--line-night);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 16px 28px 24px;
+    display: none;
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-links a, .nav-linklike { padding: 10px 0; width: 100%; }
+  .nav-cta { margin-top: 8px; }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--ink);
+  color: var(--mist);
+  padding: 64px 0 24px;
+  margin-top: 120px;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--paper);
+}
+.footer-tag {
+  color: var(--mist-dim);
+  margin-top: 8px;
+  max-width: 22ch;
+}
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-heading {
+  color: var(--paper);
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+.footer-col a {
+  color: var(--mist-dim);
+  font-size: 0.92rem;
+}
+.footer-col a:hover { color: var(--mist); }
+.footer-bottom {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-night);
+  font-size: 0.82rem;
+  color: var(--mist-dim);
+}
+
+@media (max-width: 780px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}

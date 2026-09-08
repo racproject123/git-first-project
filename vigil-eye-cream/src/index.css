@@ -1,0 +1,160 @@
+/* ============================================================
+   VIGIL — design tokens
+   Palette born from the brand idea: midnight fading to dawn.
+   ============================================================ */
+:root {
+  --ink: #0f1420;        /* night background */
+  --ink-2: #161d30;       /* raised panel on night */
+  --twilight: #232c47;    /* card / border on night */
+  --dawn: #e8a33d;        /* warm sunrise accent */
+  --dawn-soft: #f2c37a;
+  --mist: #c9d3e0;        /* body text on night */
+  --mist-dim: #8b95ab;
+  --paper: #f7f4ee;       /* day background */
+  --paper-2: #efeadf;
+  --coal: #1c1f26;        /* body text on paper */
+  --coal-dim: #6a6f7a;
+  --line-night: rgba(201, 211, 224, 0.14);
+  --line-day: rgba(28, 31, 38, 0.12);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --container: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--coal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+img { max-width: 100%; display: block; }
+
+.img-fallback {
+  background: linear-gradient(135deg, var(--twilight), var(--ink-2));
+  border: 1px solid var(--line-night);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  color: var(--dawn);
+  font-weight: 500;
+}
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: var(--radius-s);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color .18s ease;
+}
+.btn-primary {
+  background: var(--dawn);
+  color: var(--ink);
+}
+.btn-primary:hover { background: var(--dawn-soft); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-outline {
+  border: 1px solid var(--line-day);
+  color: var(--coal);
+}
+.btn-outline:hover { border-color: var(--coal); }
+
+.btn-outline-night {
+  border: 1px solid var(--line-night);
+  color: var(--mist);
+}
+.btn-outline-night:hover { border-color: var(--mist); }
+
+.btn:focus-visible, a:focus-visible, input:focus-visible, button:focus-visible {
+  outline: 2px solid var(--dawn);
+  outline-offset: 2px;
+}
+
+/* form fields, shared by login/signup */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+.field label {
+  font-size: 0.85rem;
+  color: var(--mist-dim);
+}
+.field input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 12px 14px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line-night);
+  background: var(--ink-2);
+  color: var(--mist);
+}
+.field input:focus {
+  border-color: var(--dawn);
+  outline: none;
+}
+.field-error {
+  font-size: 0.8rem;
+  color: #e07a5f;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
